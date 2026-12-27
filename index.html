@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flight finder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Where are you flying?</h1>
+      <p>Enter your trip once, then compare fares on five sites.</p>
+    </header>
+
+    <form id="search">
+      <fieldset class="trip">
+        <legend>Trip type</legend>
+        <label><input type="radio" name="trip" value="return" checked> Round trip</label>
+        <label><input type="radio" name="trip" value="oneway"> One way</label>
+      </fieldset>
+
+      <label>From
+        <input id="from" list="airports" required placeholder="City or code" value="AUH">
+      </label>
+      <label>To
+        <input id="to" list="airports" required placeholder="City or code">
+      </label>
+      <button id="swap" type="button">⇄ Swap airports</button>
+
+      <label>Departure
+        <input id="depart" type="date" required>
+      </label>
+      <label>Return
+        <input id="return" type="date" required>
+      </label>
+      <label class="wide">Adults
+        <input id="adults" type="number" min="1" max="9" value="1" required>
+      </label>
+
+      <button class="wide primary">Find flights</button>
+      <p id="error" class="wide" role="alert"></p>
+    </form>
+
+    <section id="results" aria-live="polite"></section>
+    <datalist id="airports"></datalist>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
